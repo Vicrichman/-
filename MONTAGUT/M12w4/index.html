@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梦特娇 周报 12.21-12.27</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0f1117;color:#e0e0e0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:20px;line-height:1.5;max-width:1400px;margin:0 auto}
+h1{font-size:22px;margin-bottom:4px}
+h2{font-size:16px;margin:28px 0 14px;color:#94a3b8;border-left:3px solid #6366f1;padding-left:10px}
+h3{font-size:14px;margin:20px 0 8px;color:#e2e8f0}
+.sub{font-size:13px;color:#64748b;margin-bottom:20px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:900px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
+.kpi-card{background:#1a1d27;border:1px solid #2a2d3a;border-radius:10px;padding:14px}
+.kpi-card .l{font-size:11px;color:#64748b;margin-bottom:4px}
+.kpi-card .v{font-size:22px;font-weight:700}
+.kpi-card .d{font-size:11px;color:#94a3b8;margin-top:4px}
+.chart-wrap{background:#1a1d27;border:1px solid #2a2d3a;border-radius:12px;padding:20px;margin-bottom:24px}
+.chart-wrap canvas{max-height:380px}
+.table-box{background:#1a1d27;border:1px solid #2a2d3a;border-radius:12px;padding:20px;margin-bottom:20px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:8px 10px;border-bottom:2px solid #2a2d3a;color:#64748b;font-weight:600;white-space:nowrap;background:#1a1d27;position:sticky;top:0}
+td{padding:8px 10px;border-bottom:1px solid #1e2030;white-space:nowrap}
+tr:hover td{background:#1e2030}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{padding:1px 7px;border-radius:8px;font-size:10px;font-weight:600}
+.bg-r{background:#7f1d1d;color:#fca5a5}
+.bg-g{background:#14532d;color:#bbf7d0}
+.bg-y{background:#713f12;color:#fde68a}
+.bg-b{background:#1e3a5f;color:#93c5fd}
+.hl{background:#252836;font-weight:700}
+.note-box{background:#1a1d27;border:1px solid #2a2d3a;border-radius:12px;padding:24px;margin-bottom:20px}
+.note-box p{font-size:13px;color:#cbd5e1;line-height:1.8}
+.upd{text-align:center;color:#64748b;font-size:11px;margin-top:40px}
+.fn{font-size:11px;color:#64748b;margin-top:6px}
+</style>
+</head>
+<body>
+
+<h1>🧥 梦特娇 · 周度运营看板</h1>
+<p class="sub">本周：2026.12.21-12.27 ｜ 上周：2026.12.14-12.20 ｜ 目标GMV：¥95,000/月</p>
+
+<div class="kpi-row">
+<div class="kpi-card">
+<div class="l">📅 本月进度</div>
+<div class="v">¥74,015</div>
+<div class="d">目标 ¥95,000 · 达成率 77.9% </div>
+</div>
+<div class="kpi-card">
+<div class="l">本周支付GMV</div>
+<div class="v">¥35,029</div>
+<div class="d">环比 <span class="badge bg-g">+10.5%</span></div>
+</div>
+<div class="kpi-card">
+<div class="l">本周去退GMV</div>
+<div class="v">¥31,175</div>
+<div class="d">环比 <span class="badge bg-g">+78.5%</span></div>
+</div>
+<div class="kpi-card">
+<div class="l">本周券后GMV</div>
+<div class="v">¥31,552</div>
+<div class="d">环比 <span class="badge bg-g">+10.5%</span></div>
+</div>
+<div class="kpi-card">
+<div class="l">本周券后去退GMV</div>
+<div class="v">¥28,080</div>
+<div class="d">环比 <span class="badge bg-g">+78.5%</span></div>
+</div>
+<div class="kpi-card">
+<div class="l">退货率（实际）</div>
+<div class="v" style="color:#22c55e">11.0%</div>
+<div class="d">上周 44.9% · ↓改善 33.9pp</div>
+</div>
+<div class="kpi-card">
+<div class="l">店铺访客 (UV)</div>
+<div class="v">6,687</div>
+<div class="d">环比 <span class="badge bg-r">-7.5%</span></div>
+</div>
+<div class="kpi-card">
+<div class="l">转化率</div>
+<div class="v">1.03%</div>
+<div class="d">件单价 ¥511 · ROI 32.4</div>
+</div>
+</div>
+
+<h2>一、逐日趋势图（12.21-12.27）</h2>
+<div class="chart-wrap"><canvas id="c1"></canvas></div>
+
+<h2>二、逐日运营明细</h2>
+<div class="table-box"><table>
+<thead><tr><th>日期</th><th class="num">总支付GMV</th><th class="num">去退GMV</th><th class="num">券后GMV</th><th class="num">券后去退GMV</th><th class="num">留存率</th><th class="num">支付单数</th><th class="num">UV</th><th class="num">动销商品数</th><th class="num">引力花费</th><th class="num">得物推花费</th><th class="num">大盘(万元)</th></tr></thead>
+<tbody>
+<tr><td>12-01</td><td class="num">¥6,813</td><td class="num">¥2,179</td><td class="num">¥6,481</td><td class="num">¥1,991</td><td class="num">32.0%</td><td class="num">15</td><td class="num">948</td><td class="num">10</td><td class="num">¥0</td><td class="num">¥0</td><td class="num">229</td></tr>
+<tr><td>12-02</td><td class="num">¥3,991</td><td class="num">¥2,710</td><td class="num">¥3,779</td><td class="num">¥2,583</td><td class="num">67.9%</td><td class="num">11</td><td class="num">1,261</td><td class="num">11</td><td class="num">¥0</td><td class="num">¥0</td><td class="num">220</td></tr>
+<tr><td>12-03</td><td class="num">¥3,597</td><td class="num">¥2,450</td><td class="num">¥3,433</td><td class="num">¥2,381</td><td class="num">68.1%</td><td class="num">10</td><td class="num">888</td><td class="num">10</td><td class="num">¥0</td><td class="num">¥0</td><td class="num">220</td></tr>
+<tr><td>12-04</td><td class="num">¥3,189</td><td class="num">¥2,393</td><td class="num">¥2,872</td><td class="num">¥2,155</td><td class="num">75.0%</td><td class="num">8</td><td class="num">908</td><td class="num">8</td><td class="num">¥0</td><td class="num">¥0.86</td><td class="num">210</td></tr>
+<tr><td>12-05</td><td class="num">¥3,422</td><td class="num">¥1,374</td><td class="num">¥3,083</td><td class="num">¥1,237</td><td class="num">40.2%</td><td class="num">7</td><td class="num">937</td><td class="num">7</td><td class="num">¥0</td><td class="num">¥90.83</td><td class="num">225</td></tr>
+<tr><td>12-06</td><td class="num">¥2,067</td><td class="num">¥1,813</td><td class="num">¥1,863</td><td class="num">¥1,634</td><td class="num">87.7%</td><td class="num">7</td><td class="num">976</td><td class="num">7</td><td class="num">¥0</td><td class="num">¥109.03</td><td class="num">229</td></tr>
+<tr><td>12-07</td><td class="num">¥3,336</td><td class="num">¥1,062</td><td class="num">¥3,004</td><td class="num">¥957</td><td class="num">31.8%</td><td class="num">6</td><td class="num">973</td><td class="num">6</td><td class="num">¥287</td><td class="num">¥0</td><td class="num">213</td></tr>
+<tr><td>12-08</td><td class="num">¥6,010</td><td class="num">¥2,227</td><td class="num">¥5,414</td><td class="num">¥2,006</td><td class="num">37.1%</td><td class="num">11</td><td class="num">921</td><td class="num">10</td><td class="num">¥385</td><td class="num">¥0</td><td class="num">215</td></tr>
+<tr><td>12-09</td><td class="num">¥3,190</td><td class="num">¥2,458</td><td class="num">¥2,874</td><td class="num">¥2,215</td><td class="num">77.1%</td><td class="num">6</td><td class="num">903</td><td class="num">6</td><td class="num">¥257</td><td class="num">¥0</td><td class="num">201</td></tr>
+<tr><td>12-10</td><td class="num">¥6,384</td><td class="num">¥1,472</td><td class="num">¥5,749</td><td class="num">¥1,326</td><td class="num">23.1%</td><td class="num">11</td><td class="num">969</td><td class="num">11</td><td class="num">¥546</td><td class="num">¥0</td><td class="num">206</td></tr>
+<tr><td>12-11</td><td class="num">¥5,033</td><td class="num">¥2,859</td><td class="num">¥4,533</td><td class="num">¥2,575</td><td class="num">56.8%</td><td class="num">7</td><td class="num">928</td><td class="num">7</td><td class="num">¥396</td><td class="num">¥0</td><td class="num">181</td></tr>
+<tr><td>12-12</td><td class="num">¥5,516</td><td class="num">¥796</td><td class="num">¥4,968</td><td class="num">¥717</td><td class="num">14.4%</td><td class="num">12</td><td class="num">1,075</td><td class="num">11</td><td class="num">¥268</td><td class="num">¥0</td><td class="num">212</td></tr>
+<tr><td>12-13</td><td class="num">¥2,522</td><td class="num">¥1,582</td><td class="num">¥2,273</td><td class="num">¥1,426</td><td class="num">62.7%</td><td class="num">7</td><td class="num">974</td><td class="num">6</td><td class="num">¥0</td><td class="num">¥63.36</td><td class="num">221</td></tr>
+<tr><td>12-14</td><td class="num">¥3,781</td><td class="num">¥1,008</td><td class="num">¥3,405</td><td class="num">¥908</td><td class="num">26.7%</td><td class="num">5</td><td class="num">1,201</td><td class="num">5</td><td class="num">¥415</td><td class="num">¥36.04</td><td class="num">210</td></tr>
+<tr><td>12-15</td><td class="num">¥4,556</td><td class="num">¥1,972</td><td class="num">¥4,103</td><td class="num">¥1,776</td><td class="num">43.3%</td><td class="num">8</td><td class="num">930</td><td class="num">8</td><td class="num">¥407</td><td class="num">¥6.89</td><td class="num">216</td></tr>
+<tr><td>12-16</td><td class="num">¥6,105</td><td class="num">¥3,214</td><td class="num">¥5,498</td><td class="num">¥2,894</td><td class="num">52.6%</td><td class="num">12</td><td class="num">1,076</td><td class="num">10</td><td class="num">¥428</td><td class="num">¥23.76</td><td class="num">212</td></tr>
+<tr><td>12-17</td><td class="num">¥3,102</td><td class="num">¥2,559</td><td class="num">¥2,794</td><td class="num">¥2,305</td><td class="num">82.5%</td><td class="num">6</td><td class="num">995</td><td class="num">6</td><td class="num">¥289</td><td class="num">¥0</td><td class="num">207</td></tr>
+<tr><td>12-18</td><td class="num">¥5,577</td><td class="num">¥1,095</td><td class="num">¥5,023</td><td class="num">¥987</td><td class="num">19.6%</td><td class="num">7</td><td class="num">1,015</td><td class="num">7</td><td class="num">¥128</td><td class="num">¥0</td><td class="num">189</td></tr>
+<tr><td>12-19</td><td class="num">¥2,450</td><td class="num">¥2,450</td><td class="num">¥2,206</td><td class="num">¥2,206</td><td class="num">100.0%</td><td class="num">4</td><td class="num">973</td><td class="num">4</td><td class="num">¥257</td><td class="num">¥1.42</td><td class="num">209</td></tr>
+<tr><td>12-20</td><td class="num">¥6,141</td><td class="num">¥5,167</td><td class="num">¥5,531</td><td class="num">¥4,653</td><td class="num">84.1%</td><td class="num">9</td><td class="num">1,040</td><td class="num">8</td><td class="num">¥0</td><td class="num">¥98.71</td><td class="num">222</td></tr>
+<tr><td>12-21</td><td class="num">¥10,522</td><td class="num">¥9,082</td><td class="num">¥9,475</td><td class="num">¥8,178</td><td class="num">86.3%</td><td class="num">15</td><td class="num">932</td><td class="num">13</td><td class="num">¥128</td><td class="num">¥0</td><td class="num">203</td></tr>
+<tr><td>12-22</td><td class="num">¥1,758</td><td class="num">¥1,382</td><td class="num">¥1,584</td><td class="num">¥1,245</td><td class="num">78.6%</td><td class="num">6</td><td class="num">921</td><td class="num">5</td><td class="num">¥0</td><td class="num">¥0</td><td class="num">201</td></tr>
+<tr><td>12-23</td><td class="num">¥7,090</td><td class="num">¥6,825</td><td class="num">¥6,386</td><td class="num">¥6,147</td><td class="num">96.3%</td><td class="num">14</td><td class="num">1,017</td><td class="num">10</td><td class="num">¥128</td><td class="num">¥0</td><td class="num">201</td></tr>
+<tr><td>12-24</td><td class="num">¥7,374</td><td class="num">¥5,866</td><td class="num">¥6,640</td><td class="num">¥5,282</td><td class="num">79.5%</td><td class="num">11</td><td class="num">973</td><td class="num">10</td><td class="num">¥150</td><td class="num">¥0</td><td class="num">196</td></tr>
+<tr><td>12-25</td><td class="num">¥1,879</td><td class="num">¥1,879</td><td class="num">¥1,694</td><td class="num">¥1,694</td><td class="num">100.0%</td><td class="num">6</td><td class="num">787</td><td class="num">6</td><td class="num">¥407</td><td class="num">¥0.06</td><td class="num">188</td></tr>
+<tr><td>12-26</td><td class="num">¥2,499</td><td class="num">¥2,499</td><td class="num">¥2,252</td><td class="num">¥2,252</td><td class="num">100.0%</td><td class="num">8</td><td class="num">971</td><td class="num">7</td><td class="num">¥150</td><td class="num">¥74.94</td><td class="num">219</td></tr>
+<tr><td>12-27</td><td class="num">¥3,907</td><td class="num">¥3,642</td><td class="num">¥3,521</td><td class="num">¥3,282</td><td class="num">93.2%</td><td class="num">9</td><td class="num">1,086</td><td class="num">9</td><td class="num">¥0</td><td class="num">¥0</td><td class="num">213</td></tr>
+<tr class="hl"><td>12.21-12.27 合计</td><td class="num">¥35,029</td><td class="num">¥31,175</td><td class="num">¥31,552</td><td class="num">¥28,080</td><td class="num">11.0%</td><td class="num">69</td><td class="num">6,687</td><td class="num">47</td><td class="num">¥963</td><td class="num">¥75.00</td><td class="num">—</td></tr>
+</tbody></table>
+<div class="fn">📌 数据口径：支付GMV = 待卖家发货+待买家收货+交易成功+交易关闭成功+待物流揽收；去退GMV排除交易关闭成功；留存率 = 去退GMV/支付GMV；券后GMV = 有效支付订单出价金额 − 卖家承担优惠金额；券后去退GMV = 去退订单出价金额 − 同组卖家承担优惠金额</div></div>
+
+<h2>三、周环比对比</h2>
+<div class="table-box"><table>
+<thead><tr><th>指标</th><th class="num">上周 12.14-12.20</th><th class="num">本周 12.21-12.27</th><th class="num">环比</th></tr></thead>
+<tbody>
+<tr><td>支付GMV</td><td class="num">¥31,712</td><td class="num">¥35,029</td><td class="num"><span class="badge bg-g">+10.5%</span></td></tr>
+<tr><td>去退GMV</td><td class="num">¥17,465</td><td class="num">¥31,175</td><td class="num"><span class="badge bg-g">+78.5%</span></td></tr>
+<tr><td>券后GMV</td><td class="num">¥28,560</td><td class="num">¥31,552</td><td class="num"><span class="badge bg-g">+10.5%</span></td></tr>
+<tr><td>券后去退GMV</td><td class="num">¥15,729</td><td class="num">¥28,080</td><td class="num"><span class="badge bg-g">+78.5%</span></td></tr>
+<tr><td>支付单量</td><td class="num">51</td><td class="num">69</td><td class="num"><span class="badge bg-g">+35.3%</span></td></tr>
+<tr><td>去退单量</td><td class="num">31</td><td class="num">61</td><td class="num"><span class="badge bg-g">+96.8%</span></td></tr>
+<tr><td>退款率</td><td class="num">44.9%</td><td class="num">11.0%</td><td class="num"><span class="badge bg-g">↓33.9pp</span></td></tr>
+<tr><td>件单价</td><td class="num">¥563</td><td class="num">¥511</td><td class="num"><span class="badge bg-r">-9.2%</span></td></tr>
+<tr><td>店铺访客数</td><td class="num">7,230</td><td class="num">6,687</td><td class="num"><span class="badge bg-r">-7.5%</span></td></tr>
+<tr><td>转化率</td><td class="num">0.71%</td><td class="num">1.03%</td><td class="num"><span class="badge bg-g">+45.1%</span></td></tr>
+<tr><td>动销商品数</td><td class="num">37</td><td class="num">47</td><td class="num"><span class="badge bg-g">+27.0%</span></td></tr>
+</tbody></table>
+<div class="fn">📌 退款率 = (支付GMV - 去退GMV) / 支付GMV</div></div>
+
+<h2>四、品类对比</h2>
+<div class="table-box"><table>
+<thead><tr>
+<th>类目</th>
+<th class="num" colspan="6" style="text-align:center;background:#1a1d27;border-bottom:2px solid #3b82f6">上周 12.14-12.20</th>
+<th class="num" colspan="6" style="text-align:center;background:#1a1d27;border-bottom:2px solid #f59e0b">本周 12.21-12.27</th>
+<th class="num" colspan="3" style="text-align:center;background:#1a1d27;border-bottom:2px solid #22c55e">环比</th>
+</tr><tr><th></th>
+<th class="num">销量</th><th class="num">销量占比</th><th class="num">GMV</th><th class="num">GMV占比</th><th class="num">UV</th><th class="num">件单价</th>
+<th class="num">销量</th><th class="num">销量占比</th><th class="num">GMV</th><th class="num">GMV占比</th><th class="num">UV</th><th class="num">件单价</th>
+<th class="num">销量</th><th class="num">GMV</th><th class="num">UV</th>
+</tr></thead>
+<tbody>
+<tr><td>羽绒服</td><td class="num">10</td><td class="num">19.6%</td><td class="num">¥9,563</td><td class="num">30.2%</td><td class="num">1,422</td><td class="num">¥956</td><td class="num">10</td><td class="num">14.5%</td><td class="num">¥10,508</td><td class="num">30.0%</td><td class="num">1,399</td><td class="num">¥1,051</td><td class="num"><span class="badge">0.0%</span></td><td class="num"><span class="badge bg-g">+9.9%</span></td><td class="num"><span class="badge bg-r">-1.6%</span></td></tr>
+<tr><td>夹克</td><td class="num">8</td><td class="num">15.7%</td><td class="num">¥7,109</td><td class="num">22.4%</td><td class="num">1,151</td><td class="num">¥889</td><td class="num">9</td><td class="num">13.0%</td><td class="num">¥7,941</td><td class="num">22.7%</td><td class="num">1,072</td><td class="num">¥882</td><td class="num"><span class="badge bg-g">+12.5%</span></td><td class="num"><span class="badge bg-g">+11.7%</span></td><td class="num"><span class="badge bg-r">-6.9%</span></td></tr>
+<tr><td>毛衣</td><td class="num">8</td><td class="num">15.7%</td><td class="num">¥3,621</td><td class="num">11.4%</td><td class="num">830</td><td class="num">¥453</td><td class="num">14</td><td class="num">20.3%</td><td class="num">¥4,932</td><td class="num">14.1%</td><td class="num">806</td><td class="num">¥352</td><td class="num"><span class="badge bg-g">+75.0%</span></td><td class="num"><span class="badge bg-g">+36.2%</span></td><td class="num"><span class="badge bg-r">-2.9%</span></td></tr>
+<tr><td>Polo衫</td><td class="num">8</td><td class="num">15.7%</td><td class="num">¥2,334</td><td class="num">7.4%</td><td class="num">1,539</td><td class="num">¥292</td><td class="num">9</td><td class="num">13.0%</td><td class="num">¥2,410</td><td class="num">6.9%</td><td class="num">1,297</td><td class="num">¥268</td><td class="num"><span class="badge bg-g">+12.5%</span></td><td class="num"><span class="badge bg-g">+3.3%</span></td><td class="num"><span class="badge bg-r">-15.7%</span></td></tr>
+<tr><td>针织衫</td><td class="num">7</td><td class="num">13.7%</td><td class="num">¥3,311</td><td class="num">10.4%</td><td class="num">200</td><td class="num">¥473</td><td class="num">2</td><td class="num">2.9%</td><td class="num">¥930</td><td class="num">2.7%</td><td class="num">229</td><td class="num">¥465</td><td class="num"><span class="badge bg-r">-71.4%</span></td><td class="num"><span class="badge bg-r">-71.9%</span></td><td class="num"><span class="badge bg-g">+14.5%</span></td></tr>
+<tr><td>T恤</td><td class="num">3</td><td class="num">5.9%</td><td class="num">¥707</td><td class="num">2.2%</td><td class="num">190</td><td class="num">¥236</td><td class="num">11</td><td class="num">15.9%</td><td class="num">¥2,574</td><td class="num">7.3%</td><td class="num">206</td><td class="num">¥234</td><td class="num"><span class="badge bg-g">+266.7%</span></td><td class="num"><span class="badge bg-g">+264.1%</span></td><td class="num"><span class="badge bg-g">+8.4%</span></td></tr>
+<tr><td>其他</td><td class="num">2</td><td class="num">3.9%</td><td class="num">¥3,108</td><td class="num">9.8%</td><td class="num">398</td><td class="num">¥1,554</td><td class="num">0</td><td class="num">0.0%</td><td class="num">¥0</td><td class="num">0.0%</td><td class="num">343</td><td class="num">¥0</td><td class="num"><span class="badge bg-r">-100.0%</span></td><td class="num"><span class="badge bg-r">-100.0%</span></td><td class="num"><span class="badge bg-r">-13.8%</span></td></tr>
+<tr><td>棉服</td><td class="num">1</td><td class="num">2.0%</td><td class="num">¥743</td><td class="num">2.3%</td><td class="num">472</td><td class="num">¥743</td><td class="num">3</td><td class="num">4.3%</td><td class="num">¥2,129</td><td class="num">6.1%</td><td class="num">407</td><td class="num">¥710</td><td class="num"><span class="badge bg-g">+200.0%</span></td><td class="num"><span class="badge bg-g">+186.5%</span></td><td class="num"><span class="badge bg-r">-13.8%</span></td></tr>
+<tr><td>休闲裤</td><td class="num">1</td><td class="num">2.0%</td><td class="num">¥298</td><td class="num">0.9%</td><td class="num">251</td><td class="num">¥298</td><td class="num">5</td><td class="num">7.2%</td><td class="num">¥1,470</td><td class="num">4.2%</td><td class="num">272</td><td class="num">¥294</td><td class="num"><span class="badge bg-g">+400.0%</span></td><td class="num"><span class="badge bg-g">+393.3%</span></td><td class="num"><span class="badge bg-g">+8.4%</span></td></tr>
+<tr><td>卫衣</td><td class="num">2</td><td class="num">3.9%</td><td class="num">¥575</td><td class="num">1.8%</td><td class="num">353</td><td class="num">¥288</td><td class="num">2</td><td class="num">2.9%</td><td class="num">¥530</td><td class="num">1.5%</td><td class="num">316</td><td class="num">¥265</td><td class="num"><span class="badge">0.0%</span></td><td class="num"><span class="badge bg-r">-7.8%</span></td><td class="num"><span class="badge bg-r">-10.5%</span></td></tr>
+<tr><td>牛仔裤</td><td class="num">1</td><td class="num">2.0%</td><td class="num">¥343</td><td class="num">1.1%</td><td class="num">287</td><td class="num">¥343</td><td class="num">2</td><td class="num">2.9%</td><td class="num">¥719</td><td class="num">2.1%</td><td class="num">208</td><td class="num">¥360</td><td class="num"><span class="badge bg-g">+100.0%</span></td><td class="num"><span class="badge bg-g">+109.6%</span></td><td class="num"><span class="badge bg-r">-27.5%</span></td></tr>
+<tr><td>衬衫</td><td class="num">0</td><td class="num">0.0%</td><td class="num">¥0</td><td class="num">0.0%</td><td class="num">137</td><td class="num">¥0</td><td class="num">2</td><td class="num">2.9%</td><td class="num">¥886</td><td class="num">2.5%</td><td class="num">132</td><td class="num">¥443</td><td class="num"><span class="badge bg-b">新增</span></td><td class="num"><span class="badge bg-b">新增</span></td><td class="num"><span class="badge bg-r">-3.6%</span></td></tr>
+</tbody></table>
+<div class="fn">📌 交易订单按 SPUID→类目聚合（含上周完整数据）｜仅显示有销量的品类</div></div>
+<h2>五、本周单品TOP15 — 按去退GMV排序</h2>
+<div class="table-box"><table>
+<thead><tr>
+<th>序号</th><th>SPUID</th><th>货号</th><th>商品名称</th><th>类目</th><th class="num">UV</th><th class="num">支付单量</th><th class="num">去退GMV</th><th class="num">券后GMV</th><th class="num">券后去退GMV</th><th class="num">去退占比</th><th class="num">单价</th><th class="num">收藏</th><th class="num">转化率</th><th class="num">引力发布</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>88242264</td><td>26036600E462DW4</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇 可拆卸鹅绒内胆经典翻领设计二合一上衣易打理舒适亲肤简约时尚潮流百搭商务大方御寒保暖休闲纯色日常通勤品质直筒羽绒服 男款</td><td>服装-外套-羽绒服</td><td class="num">167</td><td class="num">4</td><td class="num">¥4,440</td><td class="num">¥3,996</td><td class="num">¥3,996</td><td class="num">14.2%</td><td class="num">¥1,110</td><td class="num">4</td><td class="num">0.0283</td><td class="num">0</td></tr>
+<tr><td>2</td><td>29031990</td><td>24063200E367DW4</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇 加厚舒适拉链经典复古休闲运动轻便柔软亲肤羽绒服 男款</td><td>服装-外套-羽绒服</td><td class="num">62</td><td class="num">2</td><td class="num">¥2,442</td><td class="num">¥2,198</td><td class="num">¥2,198</td><td class="num">7.8%</td><td class="num">¥1,221</td><td class="num">0</td><td class="num">0.0286</td><td class="num">0</td></tr>
+<tr><td>3</td><td>97760868</td><td>23111600E285SW6-324</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇  法国 纯羊毛高克重秋冬提花套头圆领刺绣logo弹力保暖舒适羊毛衫内搭外穿简约基础时尚百搭户外日常通勤毛衣 男款</td><td>服装-上衣-毛衣</td><td class="num">186</td><td class="num">6</td><td class="num">¥1,590</td><td class="num">¥1,673</td><td class="num">¥1,434</td><td class="num">5.1%</td><td class="num">¥265</td><td class="num">8</td><td class="num">0.0382</td><td class="num">0</td></tr>
+<tr><td>4</td><td>97783849</td><td>240960B1E428NK1</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇 法国MONTAGUT 加绒保暖商务轻便时尚简约透气舒适百搭男士夹克 男款</td><td>服装-外套-夹克</td><td class="num">9</td><td class="num">1</td><td class="num">¥1,443</td><td class="num">¥1,299</td><td class="num">¥1,299</td><td class="num">4.6%</td><td class="num">¥1,443</td><td class="num">0</td><td class="num">0.0714</td><td class="num">0</td></tr>
+<tr><td>5</td><td>29427651</td><td>25044001E462DW4</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇 户外休闲保暖防风连帽舒适潮流简约撞色时尚经典轻便鸭绒无缝直充羽绒服 男款</td><td>服装-外套-羽绒服</td><td class="num">21</td><td class="num">1</td><td class="num">¥1,298</td><td class="num">¥1,169</td><td class="num">¥1,169</td><td class="num">4.2%</td><td class="num">¥1,298</td><td class="num">0</td><td class="num">0.0357</td><td class="num">0</td></tr>
+<tr><td>6</td><td>88090339</td><td>260554B1E526DW4</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇 可拆卸鹅绒内胆时尚简约商务舒适有型翻领男士夹克 男款</td><td>服装-外套-夹克</td><td class="num">55</td><td class="num">1</td><td class="num">¥1,176</td><td class="num">¥2,118</td><td class="num">¥1,059</td><td class="num">3.8%</td><td class="num">¥1,176</td><td class="num">2</td><td class="num">0.0383</td><td class="num">0</td></tr>
+<tr><td>7</td><td>88074936</td><td>260555B1E526DW4</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇 防风保暖可脱卸内胆商务休闲优雅简约时尚设计经典有型男士夹克 男款</td><td>服装-外套-夹克</td><td class="num">18</td><td class="num">1</td><td class="num">¥1,088</td><td class="num">¥980</td><td class="num">¥980</td><td class="num">3.5%</td><td class="num">¥1,088</td><td class="num">1</td><td class="num">0.0476</td><td class="num">0</td></tr>
+<tr><td>8</td><td>29008332</td><td>25031701E462DW4</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇  法国经典商务简约通勤休闲上衣平整保暖耐磨易打理鸭绒羽绒服 男款</td><td>服装-外套-羽绒服</td><td class="num">55</td><td class="num">1</td><td class="num">¥998</td><td class="num">¥899</td><td class="num">¥899</td><td class="num">3.2%</td><td class="num">¥998</td><td class="num">0</td><td class="num">0.0286</td><td class="num">0</td></tr>
+<tr><td>9</td><td>90840322</td><td>25035900E324SW6</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇 纯羊毛秋冬舒适保暖提花刺绣LOGO羊毛衫亲肤柔软内搭打底外穿弹力软糯时尚休闲商务简约日常百搭通勤基础纯色翻领长袖毛衣 男款</td><td>服装-上衣-毛衣</td><td class="num">55</td><td class="num">2</td><td class="num">¥974</td><td class="num">¥878</td><td class="num">¥878</td><td class="num">3.1%</td><td class="num">¥487</td><td class="num">2</td><td class="num">0.0571</td><td class="num">0</td></tr>
+<tr><td>10</td><td>88113861</td><td>260561B1E496DW4</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇 可脱卸鹅绒保暖商务休闲经典简约耐穿轻便时尚男士夹克 男款</td><td>服装-外套-夹克</td><td class="num">63</td><td class="num">1</td><td class="num">¥965</td><td class="num">¥869</td><td class="num">¥869</td><td class="num">3.1%</td><td class="num">¥965</td><td class="num">1</td><td class="num">0.0159</td><td class="num">0</td></tr>
+<tr><td>11</td><td>91260982</td><td>250648B1E364SH3</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇 羊毛混纺加绒保暖时尚简约大方舒适透气商务男士衬衫 男款</td><td>服装-上衣-衬衫</td><td class="num">12</td><td class="num">2</td><td class="num">¥886</td><td class="num">¥798</td><td class="num">¥798</td><td class="num">2.8%</td><td class="num">¥443</td><td class="num">2</td><td class="num">0.2143</td><td class="num">0</td></tr>
+<tr><td>12</td><td>81389373</td><td>26045300E353KT3</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇 亲肤柔软弹力舒适透气简约保暖时尚百搭男士长袖T恤 男款</td><td>服装-上衣-T恤</td><td class="num">23</td><td class="num">4</td><td class="num">¥884</td><td class="num">¥796</td><td class="num">¥796</td><td class="num">2.8%</td><td class="num">¥221</td><td class="num">1</td><td class="num">0.2143</td><td class="num">0</td></tr>
+<tr><td>13</td><td>15864863</td><td>24076800E367PD2</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇 秋冬  法国羊毛夹棉保暖棉加厚夹克时尚舒适休闲翻领经典设计潮流商务优雅简约大气棉服 男款 墨绿/深宝蓝</td><td>服装-外套-棉服</td><td class="num">59</td><td class="num">1</td><td class="num">¥743</td><td class="num">¥1,338</td><td class="num">¥669</td><td class="num">2.4%</td><td class="num">¥743</td><td class="num">0</td><td class="num">0.0262</td><td class="num">0</td></tr>
+<tr><td>14</td><td>29264295</td><td>25037500E367DW4</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇 秋冬 法国MONTAGUT 孝敬长辈 翻领拉链可拆卸内胆御寒保暖基础简约百搭时尚舒适经典法式风格商务休闲羽绒服 男款 藏青/墨蓝/卡其</td><td>服装-外套-羽绒服</td><td class="num">271</td><td class="num">1</td><td class="num">¥743</td><td class="num">¥669</td><td class="num">¥669</td><td class="num">2.4%</td><td class="num">¥743</td><td class="num">7</td><td class="num">0.0038</td><td class="num">6</td></tr>
+<tr><td>15</td><td>94032227</td><td>260627B1E517PD2</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis">梦特娇  法国经典时尚翻领商务夹克外套防风耐磨轻盈绵羊毛保暖易打理简约百搭舒适轻便耐穿棉服 男款</td><td>服装-外套-棉服</td><td class="num">60</td><td class="num">1</td><td class="num">¥643</td><td class="num">¥579</td><td class="num">¥579</td><td class="num">2.1%</td><td class="num">¥643</td><td class="num">0</td><td class="num">0.0179</td><td class="num">0</td></tr>
+</tbody></table>
+<div class="fn">📌 TOP15 合计去退GMV：<b>¥20,313</b>，占本周总去退GMV <b>65.2%</b>｜合计券后GMV：<b>¥20,259</b>，合计券后去退GMV：<b>¥18,292</b>（仅入榜货号）</div></div>
+
+<h2>六、运营总结</h2>
+<div class="note-box">
+<h3>📊 本月进度</h3>
+<p>截至12.27日，12月累计（12.1-12.27）去退GMV <b>¥74,015</b>（支付GMV ¥121,811），券后去退GMV <b>¥67,012</b>（券后GMV ¥110,438）月目标 <b>¥95,000</b>，达成率 <b style="color:#22c55e">77.9%</b>，时间进度 87.1%。</p>
+<h3>🏪 店铺整体表现</h3>
+<p>① 本周支付GMV <b>¥35,029</b>（环比<b style="color:#22c55e">+10.5%</b>），去退GMV <b>¥31,175</b>（环比<b style="color:#22c55e">+78.5%</b>）；本周券后GMV <b>¥31,552</b>（上周 ¥28,560，环比<b style="color:#22c55e">+10.5%</b>），券后去退GMV <b>¥28,080</b>（上周 ¥15,729，环比<b style="color:#22c55e">+78.5%</b>）；本周 69 笔支付订单中 8 笔已交易关闭成功（¥3,854），其余 61 笔为 54 笔待买家收货、2 笔交易成功、5 笔待物流揽收<br>
+② 本周当前退款率 <b>11.0%</b><br>
+③ UV <b>6,687</b>（环比<b style="color:#22c55e">-7.5%</b>），转化率 <b>1.03%</b>（上周 0.71%），支付单量 <b>69</b> 单（上周 51 单）<br>
+④ 去退件单价 <b>¥511</b>（上周 ¥563，-9.2%）；去退单量 <b>61</b> 单（上周 31 单，+96.8%）；动销货号 <b>47</b> 个（上周 37 个，+27.0%）；得物推消耗 <b>¥75.00</b></p>
+<h3>📦 品类分析</h3>
+<p>1.羽绒服 10单/¥10,508（占比 30.0%，上周 10单/¥9,563，30.2%），连续为第一大类，单量持平，件单价由 ¥956 升至 ¥1,051；<br>
+2.夹克 9单/¥7,941（占比 22.7%，上周 8单/¥7,109，22.4%），单量由 8 单增至 9 单，件单价由 ¥889 回落至 ¥882；<br>
+3.毛衣 14单/¥4,932（占比 14.1%，上周 8单/¥3,621，11.4%），单量由 8 单增至 14 单，件单价由 ¥453 回落至 ¥352；<br>
+4.T恤 11单/¥2,574（占比 7.3%，上周 3单/¥707，2.2%），升至第四大类，单量由 3 单增至 11 单，件单价由 ¥236 回落至 ¥234。<br>
+5.动销品类 11 个（上周 11 个）。大盘POLO衫指数周均 203.0，低于上周 209.4（约-3.0%）。</p>
+<h3>⭐ 单品表现</h3>
+<p>TOP15合计去退GMV ¥20,313（券后去退GMV ¥18,292），占本周去退GMV 65.2%。第一名 26036600E462DW4（SPUID 88242264，羽绒服）4单/¥4,440；第二名 24063200E367DW4（SPUID 29031990，羽绒服）2单/¥2,442；第三名 23111600E285SW6-324（SPUID 97760868，毛衣）6单/¥1,590。TOP15 中 UV 最高为 25037500E367DW4（UV 271），其次 23111600E285SW6-324（UV 186）。本周千元以上支付订单 11 笔，最高单笔 ¥1,443。</p>
+<h3>📋 本周工作重点</h3>
+<p>1.引力投放 7 条任务，实际消耗 ¥963，覆盖 2202240E348DW4, 24084000E379JK3, 26000700E458PT1, 26033500E370KT4, 26048200E526PD2, 26049600E300KT4, 26050500E458PT1, 260641B1E540PT3 共 8 个货号<br>
+2.得物推消耗 ¥75.00，投放货号25037500E367DW4，带来商详访问26次，没有订单转化；<br>
+3.商品参与双旦大促活动带动曝光<br>
+4.维护修改标题及商详图带有“抗菌”字眼的链接</p>
+</div>
+
+
+
+
+<script>
+window.addEventListener('load',function(){
+setTimeout(function(){
+try{
+var ctx=document.getElementById('c1').getContext('2d');
+new Chart(ctx,{
+type:'bar',
+data:{
+labels:["12-01", "12-02", "12-03", "12-04", "12-05", "12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14", "12-15", "12-16", "12-17", "12-18", "12-19", "12-20", "12-21", "12-22", "12-23", "12-24", "12-25", "12-26", "12-27"],
+datasets:[
+{label:'支付GMV',data:[6813, 3991, 3597, 3189, 3422, 2067, 3336, 6010, 3190, 6384, 5033, 5516, 2522, 3781, 4556, 6105, 3102, 5577, 2450, 6141, 10522, 1758, 7090, 7374, 1879, 2499, 3907],backgroundColor:'rgba(99,102,241,0.5)',borderColor:'#6366f1',borderWidth:1,yAxisID:'y',order:2},
+{label:'支付单数',data:[15, 11, 10, 8, 7, 7, 6, 11, 6, 11, 7, 12, 7, 5, 8, 12, 6, 7, 4, 9, 15, 6, 14, 11, 6, 8, 9],type:'line',borderColor:'#f59e0b',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:0.3,yAxisID:'y1',order:1},
+{label:'UV',data:[948, 1261, 888, 908, 937, 976, 973, 921, 903, 969, 928, 1075, 974, 1201, 930, 1076, 995, 1015, 973, 1040, 932, 921, 1017, 973, 787, 971, 1086],type:'line',borderColor:'#22c55e',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:0.3,yAxisID:'y1',order:1},
+{label:'大盘指数(万元)',data:[229, 220, 220, 210, 225, 229, 213, 215, 201, 206, 181, 212, 221, 210, 216, 212, 207, 189, 209, 222, 203, 201, 201, 196, 188, 219, 213],type:'line',borderColor:'#ef4444',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:0.3,borderDash:[5,3],yAxisID:'y2',order:1}
+]
+},
+options:{
+responsive:true,maintainAspectRatio:false,
+plugins:{legend:{labels:{color:'#94a3b8',font:{size:11},usePointStyle:true,boxWidth:12}}},
+scales:{
+x:{ticks:{color:'#64748b',font:{size:10},maxTicksLimit:7},grid:{color:'#1e2030'}},
+y:{type:'linear',position:'left',title:{display:true,text:'GMV (¥)',color:'#64748b'},ticks:{color:'#64748b',callback:function(v){return'¥'+v.toLocaleString()}},grid:{color:'#1e2030'}},
+y1:{type:'linear',position:'right',title:{display:true,text:'数量',color:'#64748b'},ticks:{color:'#64748b'},grid:{display:false}},
+y2:{type:'linear',position:'right',title:{display:true,text:'指数',color:'#64748b'},ticks:{color:'#64748b'},grid:{display:false}}
+}
+}
+});
+}catch(e){console.error(e)}
+},200);
+});
+</script>
+</body>
+</html>
